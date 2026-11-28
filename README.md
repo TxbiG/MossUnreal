@@ -73,8 +73,7 @@ The selected headers are aggregated by `Source/MossUnreal/Public/Core/MossNative
 
 Without native build configuration, code-first Unreal helpers remain usable, while direct Moss wrappers report unavailable or return safe failure values. No fake native simulation is substituted.
 
-## Repository layout
-
+## Repository Structure
 ```text
 MossUnreal/
 ├── MossUnreal.uplugin
@@ -86,25 +85,37 @@ MossUnreal/
 └── Scripts/                 # Source validation and native-header smoke checks
 ```
 
-## Requirements and validation
-
-- Unreal Engine 5.4+ is the initial target; minor versions/platforms still need validation in an Unreal installation.
-- C++17.
-- A matching built Moss library is required for direct native linking.
-- GUI/XR require Moss build artifacts and the matching renderer build configuration. Vulkan headers are required only when the selected renderer is Vulkan.
-
-Run `python3 Scripts/validate_plugin.py` for repository/source checks. Run `python3 Scripts/validate_moss_headers.py` with `MOSS_INCLUDE_DIR` configured to compile-check the selected public header set. These checks do not replace UnrealBuildTool/UHT, editor automation tests or link/package tests in the actual target toolchain.
-
 ## Documentation
+Comprehensive documentation is available in the [`docs/`](docs/README.md) directory:
 
-- [Architecture](Docs/ARCHITECTURE.md)
-- [Native C++ API](Docs/NativeAPI.md)
-- [Native class-to-header map](Docs/NativeClassMap.md)
-- [Native header audit and upstream blockers](Docs/NATIVE_HEADER_AUDIT.md)
-- [Backend provider implementation](Docs/BackendProvider.md)
-- [Unreal integration](Docs/UnrealIntegration.md)
-- [Implementation status](Docs/IMPLEMENTATION_STATUS.md)
-- [Roadmap](Docs/ROADMAP.md)
-- [Native C++ examples](Examples/NativeCpp/README.md)
-- [Direct Moss API example](Examples/NativeCpp/DirectMossApiExample.md)
-- [Blueprint example](Examples/UnrealBlueprint/README.md)
+* Architecture overview
+* Rendering system design
+* Physics system design
+* Audio pipeline
+* Input system
+* Networking model
+* Platform backend architecture
+* Performance guidelines
+
+- [API cheatsheet](docs/Cheatsheet.md)
+- [API Reference](docs/API_Reference.md)
+- [Roadmap](docs/README.md#roadmap)
+
+
+## Required features
+- x86/x64
+  - Minimum: SSE2.
+  - Optional compile targets: SSE4.1, SSE4.2, AVX, AVX2, or AVX512.
+- ARM32/ARM64 
+  - NEON and FP16. 
+  - ARM32 can be built without any special CPU extensions.
+- Other Architectures
+  - RISC-V64/LoongArch64/PowerPC64LE support
+
+## Compiling
+- Moss Framework.
+- CMake 3.20 or newer.
+- C++ 17.
+
+## License
+Distributed under the [MIT License](LICENSE).
