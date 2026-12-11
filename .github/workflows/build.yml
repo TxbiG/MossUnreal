@@ -45,7 +45,7 @@ jobs:
           cp -R Source Docs Examples Scripts artifacts/MossUnreal/
 
       - name: Upload validated source package
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: MossUnreal-source-${{ github.sha }}
           path: artifacts/MossUnreal/
@@ -84,7 +84,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Unreal BuildPlugin failed." }
 
       - name: Upload compiled plugin
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: MossUnreal-Win64-${{ github.sha }}
           path: artifacts/MossUnreal/
